@@ -2,10 +2,11 @@
 //  NSTextAttachment.m
 //  OpenSwiftUI_SPI
 
-#include "NSTextAttachment.h"
+#include "OpenSwiftUIBase.h"
 
 #if OPENSWIFTUI_TARGET_OS_DARWIN
 
+#include "NSTextAttachment.h"
 #import <Foundation/Foundation.h>
 
 OPENSWIFTUI_ASSUME_NONNULL_BEGIN

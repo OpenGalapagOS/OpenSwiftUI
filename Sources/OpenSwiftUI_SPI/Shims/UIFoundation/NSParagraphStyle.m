@@ -3,10 +3,11 @@
 //  OpenSwiftUI_SPI
 
 
-#include "NSParagraphStyle.h"
+#include "OpenSwiftUIBase.h"
 
 #if OPENSWIFTUI_TARGET_OS_DARWIN
 
+#include "NSParagraphStyle.h"
 #import "../OpenSwiftUIShims.h"
 #import <objc/runtime.h>
 
