@@ -1,0 +1,9 @@
+# Files of upstream's that are kept out of this branch, because of their licence. Written by
+# merge-upstream.sh; do not edit. The rule is in barred.sh.
+Sources/OpenSwiftUI_SPI/Shims/MobileGestalt/MobileGestalt.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSAdaptiveImageGlyph.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSParagraphStyle.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSStringDrawing.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSText.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSTextAttachment.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSTextLineFragment.h

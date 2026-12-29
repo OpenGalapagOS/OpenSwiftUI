@@ -1,0 +1,5 @@
+# Where this branch still names a file of excluded.txt. Written by merge-upstream.sh; do not edit.
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSParagraphStyle.m	NSParagraphStyle.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSStringDrawing_Private.h	NSStringDrawing.h
+Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSTextAttachment.m	NSTextAttachment.h
+Sources/OpenSwiftUI_SPI/module.modulemap	Shims/MobileGestalt
