@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Brings what the upstream project did over to `sync`, and opens the pull request into `develop`.
+#
+# GitHub sends no event here when upstream changes, and a timer that asks again and again is not
+# used. So this runs when develop moves, and by hand (workflow_dispatch) whenever upstream has
+# something we want.
+#
+# The pull request does not come from `sync` itself. It comes from `feat/merge-upstream`, where
+# merge-upstream.sh made the merge without the files whose licence keeps them out.
+name: Upstream sync
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Move sync to upstream and open the pull request
+    # Only the official repository follows upstream; a fork of it keeps its branches as they are.
+    if: github.repository_owner == 'OpenGalapagOS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          # Whether sync only moves forward is read from the history.
+          fetch-depth: 0
+
+      - name: Move sync
+        run: bash .github/scripts/sync/sync-upstream.sh --push
+
+      - name: Merge it on a work branch
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin
+          if git merge-base --is-ancestor origin/sync origin/develop; then
+            echo "develop has everything of sync"
+            exit 0
+          fi
+          # A pull request that is still open is taken further.
+          if git rev-parse --verify -q origin/feat/merge-upstream > /dev/null; then
+            git switch -q -c feat/merge-upstream origin/feat/merge-upstream
+          else
+            git switch -q -c feat/merge-upstream origin/develop
+          fi
+          bash .github/scripts/sync/merge-upstream.sh | tee "$RUNNER_TEMP/merged.txt"
+          git push -q origin feat/merge-upstream
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request into develop
+        if: steps.merge.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # In a fork gh would otherwise open the pull request in the upstream repository.
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [[ "$(gh pr list --base develop --head feat/merge-upstream --state open --json number --jq length)" != 0 ]]; then
+            echo "the pull request is already open; it now has the new commits"
+            exit 0
+          fi
+          {
+            echo "Merge it with a merge commit: a squash or a rebase loses which upstream commits develop has."
+            echo
+            cat "$RUNNER_TEMP/merged.txt"
+          } > "$RUNNER_TEMP/body.txt"
+          if ! gh pr create --base develop --head feat/merge-upstream --title "Chore: Merge upstream" --body-file "$RUNNER_TEMP/body.txt"; then
+            echo "::warning::could not open the pull request. Open it by hand, from feat/merge-upstream into develop."
+          fi

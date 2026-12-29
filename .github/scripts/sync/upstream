@@ -1,0 +1,20 @@
+# Where this fork comes from, and the one place that names it. Sourced by the scripts beside it.
+upstream_url=https://github.com/OpenSwiftUIProject/OpenSwiftUI
+upstream_branch=main
+
+# Files that barred.sh is to keep out although no pattern finds them, and files that only mention
+# the GPL. Each with its reason.
+barred_by_hand=(
+    # Changed copies of headers of Apple's SDK, by their own first lines. Nothing of the SDK is used.
+    Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSAdaptiveImageGlyph.h
+    Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSParagraphStyle.h
+    Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSStringDrawing.h
+    Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSText.h
+    Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSTextAttachment.h
+    Sources/OpenSwiftUI_SPI/Shims/UIFoundation/NSTextLineFragment.h
+)
+mentions_only=(
+    # The GPL is that of the tool that listed the declarations, not of the list.
+    Sources/COpenSwiftUI/Shims/CoreServices/Private/LSApplicationWorkspace.h
+    Sources/COpenSwiftUI/Shims/CoreServices/Private/LSOpenConfiguration.h
+)

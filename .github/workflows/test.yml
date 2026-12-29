@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# The scripts this fork adds. Started by hand; nothing starts it on a push. Upstream's own tests are
+# upstream's workflows.
+name: Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Test the scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the tests
+        run: |
+          for test in .github/scripts/tests/*.test.sh; do bash "$test"; done
