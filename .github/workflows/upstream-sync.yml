@@ -52,8 +52,10 @@ jobs:
             echo "develop has everything of sync"
             exit 0
           fi
-          # A pull request that is still open is taken further.
-          if git rev-parse --verify -q origin/feat/merge-upstream > /dev/null; then
+          # A merge that is not in develop yet is taken further. A branch left over from one that is
+          # moves up to develop.
+          if git rev-parse --verify -q origin/feat/merge-upstream > /dev/null \
+              && ! git merge-base --is-ancestor origin/feat/merge-upstream origin/develop; then
             git switch -q -c feat/merge-upstream origin/feat/merge-upstream
           else
             git switch -q -c feat/merge-upstream origin/develop
